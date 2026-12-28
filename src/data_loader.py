@@ -145,7 +145,7 @@ def resample_to_monthly(df: pd.DataFrame, method: str = 'ffill') -> pd.DataFrame
 
     # Forward fill to propagate quarterly values through the months
     if method == 'ffill':
-        df_monthly = df_monthly.fillna(method='ffill')
+        df_monthly = df_monthly.ffill()
 
     return df_monthly
 
