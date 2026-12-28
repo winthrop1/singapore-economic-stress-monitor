@@ -99,10 +99,10 @@ def apply_directional_inversion(data_dict: Dict[str, pd.DataFrame]) -> Dict[str,
 
         # Check if this indicator needs inversion
         if indicator_name in config.INVERT_INDICATORS:
+            original_mean = df_copy['value'].mean()
+            df_copy['value'] = -df_copy['value']
+            new_mean = df_copy['value'].mean()
             if config.VERBOSE:
-                original_mean = df_copy['value'].mean()
-                df_copy['value'] = -df_copy['value']
-                new_mean = df_copy['value'].mean()
                 print(f"  {indicator_name}: Inverted (mean {original_mean:.2f} → {new_mean:.2f})")
         else:
             if config.VERBOSE:
