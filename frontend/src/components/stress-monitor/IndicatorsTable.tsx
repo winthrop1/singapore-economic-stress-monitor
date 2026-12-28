@@ -49,7 +49,7 @@ export function IndicatorsTable({ components, scoreMonth, isLoading }: Indicator
               <tr key={c.name} className="border-b border-border/60">
                 <td className="py-2 pr-4 text-foreground">{c.name}</td>
                 <td className="py-2 pr-4 text-right tabular-nums">{c.latest.toFixed(1)}%</td>
-                <td className="py-2 pr-4 text-right tabular-nums">{c.average.toFixed(1)}%</td>
+                <td className="py-2 pr-4 text-right tabular-nums">{c.average.toFixed(2)}%</td>
                 <td className="py-2 pr-4 text-right tabular-nums font-medium">{c.score.toFixed(1)}</td>
                 <td className="py-2 text-right tabular-nums">{Math.round(c.weight * 100)}%</td>
               </tr>

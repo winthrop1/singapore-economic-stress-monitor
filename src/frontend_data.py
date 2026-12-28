@@ -147,7 +147,7 @@ def _build_components(stress_df: pd.DataFrame, data: Optional[Dict[str, pd.DataF
             {
                 "name": INDICATOR_LABELS.get(indicator_name, indicator_name.upper()),
                 "latest": round(float(series.loc[latest_date, "value"]), 1),
-                "average": round(float(window.mean()), 1),
+                "average": round(float(window.mean()), 2),
                 "score": round(float(latest_row[f"{indicator_name}_score"]), 1),
                 "weight": round(float(weight), 2),
             }

@@ -21,7 +21,7 @@
     {
       "name": "GDP Growth",
       "latest": 18.3,
-      "average": 7.3,
+      "average": 7.26,
       "score": 12.9,
       "weight": 0.35
     },
@@ -35,7 +35,7 @@
     {
       "name": "Unemployment Rate",
       "latest": 2.0,
-      "average": 2.0,
+      "average": 1.98,
       "score": 63.9,
       "weight": 0.3
     }
