@@ -112,6 +112,9 @@ export function StressChart({ data, isLoading }: StressChartProps) {
           </LineChart>
         </ResponsiveContainer>
       </div>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Shaded months: score in the High band (76 or above). A score of 50 is normal for the last 3 years.
+      </p>
     </section>
   );
 }

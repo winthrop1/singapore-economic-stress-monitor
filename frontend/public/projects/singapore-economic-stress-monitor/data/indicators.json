@@ -25,17 +25,20 @@
     {
       "name": "Department of Statistics Singapore (GDP)",
       "url": "https://www.singstat.gov.sg/find-data/search-by-theme/economy/national-accounts/latest-data",
-      "lastUpdated": "2026-07-01"
+      "lastUpdated": "2026-07-01",
+      "latestPeriod": "Q3 2026"
     },
     {
       "name": "Department of Statistics Singapore (CPI)",
       "url": "https://www.singstat.gov.sg/find-data/search-by-theme/economy/prices-and-price-indices/latest-data",
-      "lastUpdated": "2026-11-01"
+      "lastUpdated": "2026-11-01",
+      "latestPeriod": "Nov 2026"
     },
     {
       "name": "Ministry of Manpower / SingStat (Unemployment)",
       "url": "https://stats.mom.gov.sg/Pages/Unemployment-Summary-Table.aspx",
-      "lastUpdated": "2026-07-01"
+      "lastUpdated": "2026-07-01",
+      "latestPeriod": "Q3 2026"
     }
   ]
 }

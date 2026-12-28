@@ -105,11 +105,11 @@ export function MetricCards({ stressScore, stressBand, oneMonthChange, threeMont
           ),
     },
     {
-      label: "Data Freshness",
+      label: "Dashboard Refreshed",
       value: isLoading ? null : (
         <span className="flex items-center gap-2 text-lg font-medium">
           <span className={`inline-block h-3 w-3 rounded-full ${stale ? "bg-amber-400" : "bg-emerald-500"}`} />
-          {lastUpdated ? (stale ? "Stale" : "Fresh") : "Unknown"}
+          {lastUpdated ? (stale ? "Stale" : "Up to date") : "Unknown"}
         </span>
       ),
     },

@@ -78,6 +78,29 @@ def _safe_date_from_series(filepath: str) -> str:
     return max(parsed_dates).strftime("%Y-%m-%d")
 
 
+def _latest_period_label(filepath: str) -> str:
+    """Label the latest reading, e.g. 'Q3 2026' for quarterly data or 'Nov 2026' for monthly data."""
+    dataset = pd.read_csv(filepath)
+    if "date" not in dataset.columns or dataset.empty:
+        return ""
+
+    latest_label = ""
+    latest_date = None
+    for raw_value in dataset["date"].dropna().tolist():
+        try:
+            parsed = parse_dates(str(raw_value))
+        except Exception:
+            continue
+        if latest_date is None or parsed > latest_date:
+            latest_date = parsed
+            text = str(raw_value).upper()
+            if "-Q" in text:
+                latest_label = f"Q{text.split('-Q')[1]} {text.split('-Q')[0]}"
+            else:
+                latest_label = parsed.strftime("%b %Y")
+    return latest_label
+
+
 def _build_drivers(stress_df: pd.DataFrame) -> List[Dict]:
     valid_scores = stress_df.dropna(subset=["composite_score"])
     if len(valid_scores) < 2:
@@ -147,7 +170,7 @@ def build_frontend_payload(stress_df: pd.DataFrame) -> Dict[str, Dict]:
         "lastUpdated": generated_at,
         "githubUrl": config.PROJECT_REPOSITORY_URL,
         "summary": (
-            "A composite indicator tracking financial stress in Singapore's economy using publicly "
+            "A composite indicator tracking economic stress in Singapore using publicly "
             "available macroeconomic data."
         ),
     }
@@ -163,6 +186,7 @@ def build_frontend_payload(stress_df: pd.DataFrame) -> Dict[str, Dict]:
                 "name": metadata["name"],
                 "url": metadata["url"],
                 "lastUpdated": _safe_date_from_series(filepath),
+                "latestPeriod": _latest_period_label(filepath),
             }
         )
 

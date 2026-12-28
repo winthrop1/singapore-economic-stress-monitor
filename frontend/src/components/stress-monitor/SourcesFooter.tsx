@@ -9,6 +9,7 @@ interface Source {
   name: string;
   url: string;
   lastUpdated: string;
+  latestPeriod?: string;
 }
 
 interface SourcesFooterProps {
@@ -50,7 +51,7 @@ export function SourcesFooter({ sources, githubUrl, isLoading }: SourcesFooterPr
                   {s.name}
                 </a>
                 <span className="text-muted-foreground">
-                  — updated {formatSourceDate(s.lastUpdated)}
+                  — {s.latestPeriod ? `latest reading: ${s.latestPeriod}` : `updated ${formatSourceDate(s.lastUpdated)}`}
                 </span>
               </li>
             ))}

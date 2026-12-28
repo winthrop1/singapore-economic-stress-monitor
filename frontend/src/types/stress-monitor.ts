@@ -32,5 +32,6 @@ export interface IndicatorsData {
     name: string;
     url: string;
     lastUpdated: string;
+    latestPeriod?: string;
   }[];
 }

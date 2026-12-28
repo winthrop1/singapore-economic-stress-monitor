@@ -118,6 +118,7 @@ type RawIndicatorsData = Partial<IndicatorsData> & {
     name?: string;
     url?: string;
     lastUpdated?: string;
+    latestPeriod?: string;
     as_of_date?: string;
   }>;
 };
@@ -153,7 +154,7 @@ function normalizeLatestData(raw: RawLatestData): LatestData {
         : 0,
     lastUpdated: raw.lastUpdated ?? raw.last_updated_at ?? "",
     githubUrl: raw.githubUrl ?? DEFAULT_GITHUB_URL ?? "",
-    summary: raw.summary ?? "A composite indicator tracking financial stress in Singapore's economy.",
+    summary: raw.summary ?? "A composite indicator tracking economic stress in Singapore.",
   };
 }
 
@@ -222,6 +223,7 @@ function normalizeIndicatorsData(raw: RawIndicatorsData): IndicatorsData {
       name: source.name as string,
       url: source.url as string,
       lastUpdated: source.lastUpdated ?? source.as_of_date ?? "",
+      latestPeriod: source.latestPeriod ?? "",
     }));
 
   return {

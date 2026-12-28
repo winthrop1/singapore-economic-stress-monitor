@@ -49,9 +49,10 @@ export function DriversPanel({ drivers, isLoading }: DriversPanelProps) {
             style={{ width: `${pct}%` }}
           />
         </div>
-        <span className={`text-sm font-medium tabular-nums w-12 text-right ${isStress ? "text-red-600" : "text-emerald-600"}`}>
+        <span className={`text-sm font-medium tabular-nums w-16 text-right ${isStress ? "text-red-600" : "text-emerald-600"}`}>
           {indicator.contribution > 0 ? "+" : ""}
           {indicator.contribution.toFixed(1)}
+          <span className="text-xs font-normal ml-0.5">pts</span>
         </span>
       </div>
     );
@@ -59,7 +60,10 @@ export function DriversPanel({ drivers, isLoading }: DriversPanelProps) {
 
   return (
     <section className="py-8">
-      <h2 className="text-2xl font-semibold text-foreground mb-6">Stress Drivers</h2>
+      <h2 className="text-2xl font-semibold text-foreground mb-2">Stress Drivers</h2>
+      <p className="text-sm text-muted-foreground mb-6">
+        Change in each indicator's own 0-100 stress score since the previous month, in points.
+      </p>
       <div className="grid md:grid-cols-2 gap-8">
         <div>
           <h3 className="text-sm font-semibold text-red-600 uppercase tracking-wide mb-3">Top Stressors</h3>
