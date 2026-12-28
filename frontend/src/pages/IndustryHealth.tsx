@@ -288,8 +288,13 @@ const IndustryHealth = () => {
   const { data, isError, refetch } = useIndustryData();
   useEffect(() => {
     document.title = "Singapore industry health check";
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if (!window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
+  // The sections only exist once the data has loaded, so follow a link such as #about-data then.
+  const loaded = Boolean(data);
+  useEffect(() => {
+    if (loaded && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [loaded]);
 
   return (
     <div className="min-h-screen bg-white font-figtree leading-normal text-health-ink">
