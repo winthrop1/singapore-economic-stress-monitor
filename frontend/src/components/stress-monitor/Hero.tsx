@@ -30,7 +30,7 @@ export function Hero({ summary, lastUpdated, githubUrl, isLoading }: HeroProps) 
           <Skeleton className="h-6 w-full max-w-xl mb-6" />
         ) : (
           <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-            {summary ?? "A composite indicator tracking economic stress in Singapore."}
+            {summary ?? "A composite score of how unusual Singapore's economy looks versus its own last 3 years. 50 is normal."}
           </p>
         )}
         <div className="flex flex-wrap items-center gap-3 mb-8">

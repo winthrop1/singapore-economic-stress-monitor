@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
 
@@ -128,7 +128,34 @@ def _build_drivers(stress_df: pd.DataFrame) -> List[Dict]:
     return drivers
 
 
-def build_frontend_payload(stress_df: pd.DataFrame) -> Dict[str, Dict]:
+def _build_components(stress_df: pd.DataFrame, data: Optional[Dict[str, pd.DataFrame]]) -> List[Dict]:
+    """Latest reading, 3-year average, score and weight for each indicator."""
+    if not data:
+        return []
+
+    valid_scores = stress_df.dropna(subset=["composite_score"])
+    latest_date = valid_scores.index[-1]
+    latest_row = valid_scores.iloc[-1]
+
+    components: List[Dict] = []
+    for indicator_name, weight in config.INDICATOR_WEIGHTS.items():
+        series = data.get(indicator_name)
+        if series is None or latest_date not in series.index:
+            continue
+        window = series.loc[:latest_date, "value"].iloc[-config.ROLLING_WINDOW_MONTHS:]
+        components.append(
+            {
+                "name": INDICATOR_LABELS.get(indicator_name, indicator_name.upper()),
+                "latest": round(float(series.loc[latest_date, "value"]), 1),
+                "average": round(float(window.mean()), 1),
+                "score": round(float(latest_row[f"{indicator_name}_score"]), 1),
+                "weight": round(float(weight), 2),
+            }
+        )
+    return components
+
+
+def build_frontend_payload(stress_df: pd.DataFrame, data: Optional[Dict[str, pd.DataFrame]] = None) -> Dict[str, Dict]:
     """
     Build frontend payload dictionaries from stress results.
     """
@@ -170,8 +197,8 @@ def build_frontend_payload(stress_df: pd.DataFrame) -> Dict[str, Dict]:
         "lastUpdated": generated_at,
         "githubUrl": config.PROJECT_REPOSITORY_URL,
         "summary": (
-            "A composite indicator tracking economic stress in Singapore using publicly "
-            "available macroeconomic data."
+            "One 0-100 score for how unusual Singapore's economy looks compared with its own last 3 years. "
+            "50 is normal; higher means more stressed."
         ),
     }
 
@@ -193,6 +220,8 @@ def build_frontend_payload(stress_df: pd.DataFrame) -> Dict[str, Dict]:
     indicators_payload = {
         "projectId": config.PROJECT_ID,
         "drivers": _build_drivers(valid_scores),
+        "components": _build_components(valid_scores, data),
+        "scoreMonth": _format_month(valid_scores.index[-1]),
         "methodology": {
             "summary": METHODOLOGY_SUMMARY,
             "details": METHODOLOGY_DETAILS,

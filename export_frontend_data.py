@@ -48,7 +48,7 @@ def main() -> int:
     targets = args.targets if args.targets else _default_targets()
 
     results = run_dashboard(create_charts=False, verbose=not args.quiet)
-    payload = build_frontend_payload(results["stress_df"])
+    payload = build_frontend_payload(results["stress_df"], results["data"])
 
     print("\nExporting frontend payload files:")
     for target in targets:

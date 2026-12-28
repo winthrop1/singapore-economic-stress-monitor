@@ -2,6 +2,7 @@ import { useLatestData, useHistoryData, useIndicatorsData, useBackendWakeup } fr
 import { Hero } from "@/components/stress-monitor/Hero";
 import { MetricCards } from "@/components/stress-monitor/MetricCards";
 import { StressChart } from "@/components/stress-monitor/StressChart";
+import { IndicatorsTable } from "@/components/stress-monitor/IndicatorsTable";
 import { DriversPanel } from "@/components/stress-monitor/DriversPanel";
 import { Methodology } from "@/components/stress-monitor/Methodology";
 import { SourcesFooter } from "@/components/stress-monitor/SourcesFooter";
@@ -36,6 +37,11 @@ const SingaporeStressMonitor = () => {
           isLoading={latest.isLoading}
         />
         <StressChart data={history.data} isLoading={history.isLoading} />
+        <IndicatorsTable
+          components={indicators.data?.components}
+          scoreMonth={indicators.data?.scoreMonth}
+          isLoading={indicators.isLoading}
+        />
         <DriversPanel drivers={indicators.data?.drivers} isLoading={indicators.isLoading} />
         <Methodology
           summary={indicators.data?.methodology?.summary}

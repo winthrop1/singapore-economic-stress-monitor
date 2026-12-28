@@ -132,6 +132,9 @@ export function MetricCards({ stressScore, stressBand, oneMonthChange, threeMont
           </Card>
         ))}
       </div>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Bands: Low 0-25 · Moderate 26-50 · Elevated 51-75 · High 76-100. 50 is normal for the last 3 years.
+      </p>
     </section>
   );
 }

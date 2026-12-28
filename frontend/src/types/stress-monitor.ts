@@ -22,8 +22,18 @@ export interface Indicator {
   direction: "positive" | "negative";
 }
 
+export interface Component {
+  name: string;
+  latest: number;
+  average: number;
+  score: number;
+  weight: number;
+}
+
 export interface IndicatorsData {
   drivers: Indicator[];
+  components?: Component[];
+  scoreMonth?: string;
   methodology: {
     summary: string;
     details: string;

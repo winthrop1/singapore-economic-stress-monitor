@@ -89,7 +89,7 @@ def _read_payload_from_disk() -> Optional[Dict[str, Any]]:
 
 def _generate_payload() -> Dict[str, Any]:
     results = run_dashboard(create_charts=False, verbose=False)
-    payload = build_frontend_payload(results["stress_df"])
+    payload = build_frontend_payload(results["stress_df"], results["data"])
     write_frontend_payload(payload, str(DATA_DIR))
     return payload
 

@@ -17,6 +17,30 @@
       "direction": "negative"
     }
   ],
+  "components": [
+    {
+      "name": "GDP Growth",
+      "latest": 18.3,
+      "average": 7.3,
+      "score": 12.9,
+      "weight": 0.35
+    },
+    {
+      "name": "Consumer Price Inflation",
+      "latest": 2.2,
+      "average": 2.0,
+      "score": 55.1,
+      "weight": 0.35
+    },
+    {
+      "name": "Unemployment Rate",
+      "latest": 2.0,
+      "average": 2.0,
+      "score": 63.9,
+      "weight": 0.3
+    }
+  ],
+  "scoreMonth": "2026-07",
   "methodology": {
     "summary": "The Singapore Economic Stress Monitor combines normalized GDP, CPI, and unemployment indicators into a composite 0-100 stress score. Each indicator is scored against its own average over the last 3 years, so 50 is normal for that period and higher values mean conditions are more stressed than usual.",
     "details": "1) Load indicator data and align to monthly frequency.\n2) Compare each indicator with its own 36-month average (rolling z-score) and map it to a 0-100 stress scale with a sigmoid, so 50 is normal for the last 3 years. GDP growth is flipped, because growth is good, and CPI is year-on-year inflation.\n3) Combine normalized indicators using configured weights:\n   - GDP: 35%\n   - CPI: 35%\n   - Unemployment: 30%\n4) Classify stress bands from the composite score (50 is normal for the last 3 years):\n   - Low: 0-25\n   - Moderate: 26-50\n   - Elevated: 51-75\n   - High: 76-100"
