@@ -36,6 +36,64 @@ function Figure({ label, value, note }: { label: string; value: number; note: st
   );
 }
 
+function AboutData({ headline }: { headline: IndustryData["headline"] }) {
+  const sets = [
+    {
+      ...DATASETS[0],
+      holds: "How much each industry grew or shrank from a year earlier. Percentages only, no dollar amounts.",
+      latest: `Every quarter. Latest: ${headline.growth.period.label}.`,
+    },
+    {
+      ...DATASETS[1],
+      holds: "A price level for about 200 items. The yearly price change on this page is worked out from it.",
+      latest: `Every month. Latest: ${headline.inflation.period.label}.`,
+    },
+    {
+      ...DATASETS[2],
+      holds: "The share of the workforce looking for work without a job, smoothed for usual seasonal swings.",
+      latest: `Every quarter. Latest: ${headline.unemployment.period.label}.`,
+    },
+  ];
+
+  return (
+    <section id="about-data" className="scroll-mt-4 border-t border-health-line py-10" aria-labelledby="about-data-title">
+      <h2 id="about-data-title" className="text-2xl font-semibold leading-tight">About the data</h2>
+      <p className="mt-1 text-health-soft">Three public datasets from data.gov.sg, checked for new figures every month.</p>
+
+      <div className="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-3">
+        {sets.map((set) => (
+          <div key={set.id}>
+            <h3 className="font-semibold">
+              <a className={link} href={`https://data.gov.sg/datasets/${set.id}/view`} target="_blank" rel="noopener noreferrer">
+                {set.name}
+              </a>
+            </h3>
+            <p className="mt-1">{set.holds}</p>
+            <p className="mt-1 text-[15px] text-health-soft">{set.latest}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-8 grid gap-x-14 gap-y-6 md:grid-cols-2">
+        <div>
+          <h3 className="text-xl font-semibold">What growth measures</h3>
+          <p className="mt-1.5">
+            Value added: what an industry produces, minus what it buys from others to produce it. It is not profit or total
+            sales. All value added, plus taxes such as GST, makes up GDP, the size of the economy.
+          </p>
+        </div>
+        <div className="rounded-lg bg-health-mist p-4">
+          <h3 className="font-semibold">A made-up example</h3>
+          <p className="mt-1.5">
+            A cafe sells $10 of coffee using $4 of beans, milk and cups. It has added $6 of value. If it adds $6.60 a year
+            later at the same prices, it has grown 10%.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Dashboard({ data }: { data: IndustryData }) {
   const [params, setParams] = useSearchParams();
   const detail = useRef<HTMLElement>(null);
@@ -88,8 +146,8 @@ function Dashboard({ data }: { data: IndustryData }) {
           </div>
           <p className="mt-6 text-lg font-semibold">{summariseEconomy(data)}</p>
           <p className="mt-1.5 max-w-[760px] text-health-soft">
-            Growth means how much more value an industry added than a year ago, with price changes removed. Value added is what
-            it produces minus what it buys from others.
+            Growth means how much more value an industry added than a year ago, with price changes removed.{" "}
+            <a className={link} href="#about-data">About the data</a>
           </p>
         </div>
       </section>
@@ -219,6 +277,8 @@ function Dashboard({ data }: { data: IndustryData }) {
             </pre>
           </section>
         </div>
+
+        <AboutData headline={headline} />
       </main>
     </>
   );
@@ -265,22 +325,6 @@ const IndustryHealth = () => {
           <p className="max-w-[900px]">
             <strong>What this can't tell you:</strong> how one company is doing, or who will repay a loan. It shows industry
             conditions only.
-          </p>
-          <p className="mt-2.5 max-w-[900px] text-health-soft">
-            {data &&
-              `Growth is for ${data.headline.growth.period.label}, unemployment for ${data.headline.unemployment.period.label} and prices for ${data.headline.inflation.period.label}. `}
-            New figures are checked every month.
-          </p>
-          <p className="mt-2.5 text-health-soft">
-            Data from data.gov.sg:{" "}
-            {DATASETS.map((set, i) => (
-              <span key={set.id}>
-                {i > 0 && ", "}
-                <a className={link} href={`https://data.gov.sg/datasets/${set.id}/view`} target="_blank" rel="noopener noreferrer">
-                  {set.name.toLowerCase()}
-                </a>
-              </span>
-            ))}
           </p>
           <nav className="mt-4 flex flex-wrap gap-x-6" aria-label="More">
             <Link className={`inline-flex min-h-11 items-center ${link}`} to="/stress-score">Economic stress score</Link>
