@@ -30,7 +30,7 @@ from typing import Dict, Tuple
 import config
 
 
-def calculate_rolling_zscore(series: pd.Series, window: int = None) -> pd.Series:
+def calculate_rolling_zscore(series: pd.Series, window: int = None, min_std: float = None) -> pd.Series:
     """
     Calculate rolling z-score for a time series.
 
@@ -57,6 +57,10 @@ def calculate_rolling_zscore(series: pd.Series, window: int = None) -> pd.Series
     # Calculate rolling mean and standard deviation
     rolling_mean = series.rolling(window=window, min_periods=config.MIN_PERIODS_FOR_ZSCORE).mean()
     rolling_std = series.rolling(window=window, min_periods=config.MIN_PERIODS_FOR_ZSCORE).std()
+
+    # A swing smaller than one publishing step is not unusual, so floor the std
+    if min_std is not None:
+        rolling_std = rolling_std.clip(lower=min_std)
 
     # Calculate z-score: (value - mean) / std
     z_score = (series - rolling_mean) / rolling_std
@@ -171,10 +175,16 @@ def normalize_indicator(df: pd.DataFrame, indicator_name: str) -> pd.DataFrame:
     df_normalized = df.copy()
 
     # Calculate z-score
-    df_normalized['z_score'] = calculate_rolling_zscore(df_normalized['value'])
+    df_normalized['z_score'] = calculate_rolling_zscore(
+        df_normalized['value'], min_std=config.MIN_STD.get(indicator_name)
+    )
 
     # Transform to 0-100 scale
-    df_normalized['normalized'] = df_normalized['z_score'].apply(sigmoid_transform)
+    stress_z = df_normalized['z_score']
+    if indicator_name in config.TWO_SIDED_INDICATORS:
+        # Far from normal in either direction is stress
+        stress_z = stress_z.abs() - config.TWO_SIDED_CENTRE
+    df_normalized['normalized'] = stress_z.apply(sigmoid_transform)
 
     # Count how many values we successfully normalized
     valid_count = df_normalized['normalized'].notna().sum()

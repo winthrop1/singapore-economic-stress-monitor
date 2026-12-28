@@ -90,8 +90,8 @@ def transform_gdp(filepath: str = "data/gdp.csv") -> pd.DataFrame:
 
     # Look for GDP growth rate row - try different patterns
     patterns = [
+        *(['GDP In Chained'] if os.getenv('STRESS_USE_REAL_GDP', '1') != '0' else []),
         'GDP At Current Market Prices',
-        'Real GDP Growth',
         'GDP'
     ]
 

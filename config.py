@@ -146,6 +146,25 @@ THRESHOLD_COLORS = {
 ALERT_LEVELS = ['Low', 'Moderate', 'Elevated', 'High']
 
 # =============================================================================
+# SCORING CHOICES (preview; each can be switched off with an environment variable
+# set to "0" so the effect of each change can be compared)
+# =============================================================================
+
+# Real GDP growth (chained 2015 dollars) instead of GDP at current prices.
+USE_REAL_GDP = os.getenv('STRESS_USE_REAL_GDP', '1') != '0'
+
+# Inflation counts as stress when it is far from its 3-year norm in EITHER direction
+# (deflation is also a warning sign). The score is sigmoid(|z| - 0.6745), where 0.6745
+# is the median of |z| for a normal distribution, so a typical reading scores about 50.
+TWO_SIDED_INDICATORS = ['cpi'] if os.getenv('STRESS_TWO_SIDED_CPI', '1') != '0' else []
+TWO_SIDED_CENTRE = 0.6745
+
+# Smallest "usual swing" (rolling standard deviation) allowed per indicator, in the
+# indicator's own units. Unemployment is published in steps of 0.1 percentage point, so
+# a move smaller than one step is not an unusual swing.
+MIN_STD = {'unemployment': 0.1} if os.getenv('STRESS_STD_FLOOR', '1') != '0' else {}
+
+# =============================================================================
 # DATA PROCESSING PARAMETERS
 # =============================================================================
 
