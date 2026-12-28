@@ -293,7 +293,10 @@ const IndustryHealth = () => {
   // The sections only exist once the data has loaded, so follow a link such as #about-data then.
   const loaded = Boolean(data);
   useEffect(() => {
-    if (loaded && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    if (!loaded || !window.location.hash) return;
+    // Wait for the web font, which changes line lengths and so where the section sits.
+    const jump = () => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    Promise.resolve(document.fonts?.ready).then(jump);
   }, [loaded]);
 
   return (
