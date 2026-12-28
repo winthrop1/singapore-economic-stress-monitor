@@ -67,7 +67,7 @@ def _download_dataset(dataset_id: str) -> Optional[pd.DataFrame]:
     resp = _get(initiate_url, headers=headers)
     print(f"  Status: {resp.status_code}")
 
-    if resp.status_code != 200:
+    if resp.status_code not in (200, 201):
         print(f"  Failed: {resp.text[:300]}")
         return None
 
