@@ -65,14 +65,19 @@ export function describeIndustry(industry: Industry, economyLatest: number): str
   } in ${count} of the last ${growth.length} quarters.`;
 }
 
+/** Falling in at least this share of the quarters shown counts as a long fall. */
+const LONG_FALL_SHARE = 0.5;
+
 export function questionToAsk(industry: Industry, economyLatest: number): string {
-  if (industry.latest < 0) {
-    return "Activity across this industry is falling. How is this customer holding up against that, and what is their plan if it continues?";
+  const { latest, growth } = industry;
+  if (latest < 0) {
+    const fallingQuarters = growth.filter((g) => g < 0).length;
+    return fallingQuarters >= growth.length * LONG_FALL_SHARE
+      ? "How long can the customer cope if sales stay weak?"
+      : "Is this a one-off for the customer, or a change they expect to last?";
   }
-  if (industry.latest > economyLatest) {
-    return "This industry is growing quickly. Is the customer growing with it, and is the loan meant to keep up with demand?";
-  }
-  return "This industry is growing more slowly than the economy. Where does the customer expect new sales to come from?";
+  if (latest > economyLatest) return "Can the customer keep up with demand, and is that what the loan is for?";
+  return "Where will new sales come from?";
 }
 
 /** Chart limits rounded out to the nearest 5, always including zero. */

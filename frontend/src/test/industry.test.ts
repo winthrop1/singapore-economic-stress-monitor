@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { chartRange, describeChange, describeIndustry, formatPercent, summariseEconomy, type IndustryData } from "@/lib/industry";
+import { chartRange, describeChange, describeIndustry, formatPercent, questionToAsk, summariseEconomy, type IndustryData } from "@/lib/industry";
 
 const data: IndustryData = JSON.parse(readFileSync("public/data/industries.json", "utf8"));
 
@@ -38,6 +38,14 @@ describe("plain-language text", () => {
   it("says when the economy itself is shrinking", () => {
     const falling = { ...data, headline: { ...data.headline, growth: { ...data.headline.growth, value: -1 } } };
     expect(summariseEconomy(falling)).toMatch(/^The economy is shrinking\./);
+  });
+
+  it("asks a different question for each pattern", () => {
+    const ask = (latest: number, growth: number[]) => questionToAsk({ ...industry, latest, growth }, 6.1);
+    expect(ask(-2, [-1, -1, 1, -2])).toMatch(/^How long/);
+    expect(ask(-2, [1, 1, 1, -2])).toMatch(/^Is this a one-off/);
+    expect(ask(9, [1, 9])).toMatch(/^Can the customer keep up/);
+    expect(ask(2, [1, 2])).toBe("Where will new sales come from?");
   });
 
   it("keeps zero inside the chart", () => {

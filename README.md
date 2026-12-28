@@ -278,7 +278,7 @@ See `requirements.txt` for exact versions.
 All economic indicators are sourced from the **Singapore Department of Statistics (SingStat)** via [data.gov.sg](https://data.gov.sg).
 
 **Datasets Used:**
-- GDP Year-on-Year Growth Rate (Quarterly)
+- GDP Year-on-Year Growth Rate (Quarterly), using the rows with price changes removed
 - Consumer Price Index (2024 Base Year, Monthly)
 - Unemployment Rate (Quarterly, Seasonally Adjusted)
 

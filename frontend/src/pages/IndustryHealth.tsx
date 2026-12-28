@@ -36,6 +36,31 @@ function Figure({ label, value, note }: { label: string; value: number; note: st
   );
 }
 
+const STEPS = [
+  { title: "Public data", text: "data.gov.sg publishes figures on growth, prices and unemployment." },
+  { title: "Monthly refresh", text: "On the 1st, GitHub Actions downloads them and checks that the needed rows are there." },
+  { title: "One data file", text: "The results are saved as one file. If a check fails, the last good file stays." },
+  { title: "Page and other tools", text: "Vercel republishes the site. This page and other tools read the same file." },
+];
+
+function HowItWorks() {
+  return (
+    <section className="border-t border-health-line py-10" aria-labelledby="how-it-works-title">
+      <h2 id="how-it-works-title" className="text-2xl font-semibold leading-tight">How it works</h2>
+      <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {STEPS.map((step, i) => (
+          <li key={step.title} className="rounded-lg bg-health-mist p-4">
+            <h3 className="font-semibold">
+              {i + 1}. {step.title}
+            </h3>
+            <p className="mt-1 text-[15px]">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function AboutData({ headline }: { headline: IndustryData["headline"] }) {
   const sets = [
     {
@@ -180,7 +205,7 @@ function Dashboard({ data }: { data: IndustryData }) {
 
             <div className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
               <div>
-                <h3 className="mb-1.5 text-xl font-semibold">Related prices</h3>
+                <h3 className="mb-1.5 text-xl font-semibold">Prices customers are paying</h3>
                 {industry.relatedPrices.length ? (
                   <>
                     <p className="mb-1.5 text-sm text-health-soft">Change from a year ago, {headline.inflation.period.label}</p>
@@ -278,6 +303,7 @@ function Dashboard({ data }: { data: IndustryData }) {
           </section>
         </div>
 
+        <HowItWorks />
         <AboutData headline={headline} />
       </main>
     </>

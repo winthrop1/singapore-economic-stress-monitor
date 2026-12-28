@@ -88,25 +88,14 @@ def transform_gdp(filepath: str = "data/gdp.csv") -> pd.DataFrame:
     df = pd.read_csv(filepath)
     print(f"Loaded {len(df)} rows, {len(df.columns)} columns")
 
-    # Look for GDP growth rate row - try different patterns
-    patterns = [
-        'GDP At Current Market Prices',
-        'Real GDP Growth',
-        'GDP'
-    ]
+    # The file has growth with and without price changes. Use the rows with price
+    # changes removed, the same as the industry page.
+    match = df[df['DataSeries'].str.strip().str.startswith('GDP In Chained', na=False)]
+    if match.empty:
+        raise ValueError("Real GDP row ('GDP In Chained ...') not found in the GDP file")
+    target_row = match.iloc[[0]]
 
-    target_row = None
-    for pattern in patterns:
-        match = df[df['DataSeries'].str.contains(pattern, case=False, na=False)]
-        if not match.empty:
-            target_row = match.iloc[[0]]
-            break
-
-    if target_row is None:
-        print("Warning: Could not find GDP row, using first row")
-        target_row = df.iloc[[0]]
-
-    print(f"Selected: {target_row['DataSeries'].values[0]}")
+    print(f"Selected: {target_row['DataSeries'].values[0].strip()}")
 
     # Get date columns
     date_cols = [c for c in df.columns if re.match(r'\d{4}\dQ', c)]
