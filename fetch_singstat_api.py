@@ -3,6 +3,7 @@ Data.gov.sg API Fetcher for SingStat Economic Indicators
 Fetches unemployment, CPI, and GDP data via the v1 API.
 """
 
+import os
 import sys
 import requests
 import pandas as pd
@@ -36,6 +37,19 @@ REQUIRED_DATASETS = {
 OPTIONAL_DATASETS: Dict = {}
 
 
+def _get(url: str, headers: Optional[Dict] = None, timeout: int = 30, retries: int = 6):
+    """GET with backoff when data.gov.sg answers 429 (rate limit) or 5xx."""
+    resp = None
+    for attempt in range(retries):
+        resp = requests.get(url, headers=headers, timeout=timeout)
+        if resp.status_code != 429 and resp.status_code < 500:
+            return resp
+        wait = min(15 * (attempt + 1), 90)
+        print(f"  HTTP {resp.status_code}, waiting {wait}s before retry {attempt + 1}/{retries}")
+        time.sleep(wait)
+    return resp
+
+
 def _download_dataset(dataset_id: str) -> Optional[pd.DataFrame]:
     """
     Download a dataset using the data.gov.sg v1 two-step API:
@@ -43,11 +57,14 @@ def _download_dataset(dataset_id: str) -> Optional[pd.DataFrame]:
     2. GET poll-download       → repeat until the CSV URL is ready
     """
     headers = {"Accept": "application/json"}
+    api_key = os.getenv("DATA_GOV_SG_API_KEY")
+    if api_key:
+        headers["x-api-key"] = api_key
 
     # Step 1: initiate
     initiate_url = f"{_API_BASE}/{dataset_id}/initiate-download"
     print(f"  Initiating: {initiate_url}")
-    resp = requests.get(initiate_url, headers=headers, timeout=30)
+    resp = _get(initiate_url, headers=headers)
     print(f"  Status: {resp.status_code}")
 
     if resp.status_code != 200:
@@ -58,7 +75,7 @@ def _download_dataset(dataset_id: str) -> Optional[pd.DataFrame]:
     poll_url = f"{_API_BASE}/{dataset_id}/poll-download"
     for attempt in range(12):
         time.sleep(5)
-        resp = requests.get(poll_url, headers=headers, timeout=30)
+        resp = _get(poll_url, headers=headers)
         if resp.status_code != 200:
             print(f"  Poll {attempt + 1} failed: {resp.status_code} — retrying")
             continue
@@ -108,7 +125,7 @@ def main():
         results[indicator] = df
         if df is None:
             failed_required.append(indicator)
-        time.sleep(1)
+        time.sleep(10)
 
     for indicator, cfg in OPTIONAL_DATASETS.items():
         df = _fetch_and_save(indicator, cfg)
