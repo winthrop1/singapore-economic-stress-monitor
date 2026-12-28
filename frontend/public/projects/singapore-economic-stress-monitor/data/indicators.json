@@ -3,17 +3,17 @@
   "drivers": [
     {
       "name": "GDP Growth",
-      "contribution": -7.9,
-      "direction": "positive"
+      "contribution": 6.7,
+      "direction": "negative"
     },
     {
       "name": "Consumer Price Inflation",
-      "contribution": -2.8,
+      "contribution": -2.0,
       "direction": "positive"
     },
     {
       "name": "Unemployment Rate",
-      "contribution": 0.9,
+      "contribution": 48.5,
       "direction": "negative"
     }
   ],
@@ -25,17 +25,17 @@
     {
       "name": "Department of Statistics Singapore (GDP)",
       "url": "https://www.singstat.gov.sg/find-data/search-by-theme/economy/national-accounts/latest-data",
-      "lastUpdated": "2025-04-01"
+      "lastUpdated": "2026-07-01"
     },
     {
       "name": "Department of Statistics Singapore (CPI)",
       "url": "https://www.singstat.gov.sg/find-data/search-by-theme/economy/prices-and-price-indices/latest-data",
-      "lastUpdated": "2025-10-01"
+      "lastUpdated": "2026-11-01"
     },
     {
       "name": "Ministry of Manpower / SingStat (Unemployment)",
       "url": "https://stats.mom.gov.sg/Pages/Unemployment-Summary-Table.aspx",
-      "lastUpdated": "2025-07-01"
+      "lastUpdated": "2026-07-01"
     }
   ]
 }
