@@ -76,7 +76,7 @@ def _download_dataset(dataset_id: str) -> Optional[pd.DataFrame]:
     for attempt in range(12):
         time.sleep(5)
         resp = _get(poll_url, headers=headers)
-        if resp.status_code != 200:
+        if resp.status_code not in (200, 201):
             print(f"  Poll {attempt + 1} failed: {resp.status_code} — retrying")
             continue
         body = resp.json()
