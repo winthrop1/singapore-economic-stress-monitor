@@ -3,8 +3,8 @@
   "drivers": [
     {
       "name": "GDP Growth",
-      "contribution": -6.7,
-      "direction": "positive"
+      "contribution": 4.8,
+      "direction": "negative"
     },
     {
       "name": "Consumer Price Inflation",
