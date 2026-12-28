@@ -32,8 +32,8 @@ METHODOLOGY_SUMMARY = (
 METHODOLOGY_DETAILS = (
     "1) Load indicator data and align to monthly frequency.\n"
     "2) Compare each indicator with its own 36-month average (rolling z-score) and map it to a 0-100 stress "
-    "scale with a sigmoid, so 50 is normal for the last 3 years. GDP growth is flipped, because growth is good, "
-    "and CPI is year-on-year inflation.\n"
+    "scale with a sigmoid, so 50 is normal for the last 3 years. GDP growth has price changes removed and is flipped, "
+    "because growth is good. CPI is year-on-year inflation.\n"
     "3) Combine normalized indicators using configured weights:\n"
     f"   - GDP: {config.INDICATOR_WEIGHTS['gdp']:.0%}\n"
     f"   - CPI: {config.INDICATOR_WEIGHTS['cpi']:.0%}\n"

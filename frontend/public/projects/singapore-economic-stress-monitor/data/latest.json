@@ -1,10 +1,10 @@
 {
   "projectId": "singapore-economic-stress-monitor",
-  "stressScore": 43.0,
+  "stressScore": 49.4,
   "stressBand": "Moderate",
-  "oneMonthChange": 14.8,
-  "threeMonthChange": 18.3,
-  "lastUpdated": "2026-12-28T06:31:58Z",
+  "oneMonthChange": 18.9,
+  "threeMonthChange": 22.2,
+  "lastUpdated": "2026-12-28T13:32:47Z",
   "githubUrl": "",
   "summary": "A composite indicator tracking financial stress in Singapore's economy using publicly available macroeconomic data."
 }

@@ -47,7 +47,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          if [ -z "$(git status --porcelain -- data frontend/public/projects/singapore-economic-stress-monitor/data)" ]; then
+          if [ -z "$(git status --porcelain -- data frontend/public/projects/singapore-economic-stress-monitor/data frontend/public/data)" ]; then
             echo "No data changes to commit."
             # GitHub disables scheduled workflows after 60 days without repo
             # activity, so record a keep-alive commit once the last one is 45+ days old.
@@ -59,6 +59,6 @@ jobs:
             exit 0
           fi
 
-          git add data frontend/public/projects/singapore-economic-stress-monitor/data
+          git add data frontend/public/projects/singapore-economic-stress-monitor/data frontend/public/data
           git commit -m "chore(data): refresh stress monitor payloads"
           git push

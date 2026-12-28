@@ -7,6 +7,18 @@
 
 A Python-based economic stress monitoring system that transforms Singapore's macroeconomic indicators into actionable early-warning signals for risk management and economic analysis.
 
+## Industry health check (home page)
+
+The home page answers one question: how is a given industry in Singapore doing? It shows growth by industry, compares each one with the whole economy, and lists related price changes. The page uses a small-business lending team as an example scenario.
+
+How the data gets there, once a month:
+
+1. GitHub Actions downloads three public datasets from data.gov.sg.
+2. `src/industry_data.py` picks the rows it needs and checks them. If a row or number is missing, the run stops and the last good file stays in place.
+3. The result is saved as `frontend/public/data/industries.json`. The page reads this file, and other tools can too, at `/data/industries.json`.
+
+The stress score described below is at `/stress-score`. The home page does not link to it, because it reacts too strongly to small changes in unemployment.
+
 ## Overview
 
 This dashboard combines **3 economic indicators** (GDP, CPI, Unemployment) into a single **0-100 stress score** with a Low/Moderate/Elevated/High band. It provides:
@@ -266,7 +278,7 @@ See `requirements.txt` for exact versions.
 All economic indicators are sourced from the **Singapore Department of Statistics (SingStat)** via [data.gov.sg](https://data.gov.sg).
 
 **Datasets Used:**
-- GDP Year-on-Year Growth Rate (Quarterly)
+- GDP Year-on-Year Growth Rate (Quarterly), using the rows with price changes removed
 - Consumer Price Index (2024 Base Year, Monthly)
 - Unemployment Rate (Quarterly, Seasonally Adjusted)
 
