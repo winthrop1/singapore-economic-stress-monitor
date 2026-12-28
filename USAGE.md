@@ -1,5 +1,7 @@
 # Singapore Economic Stress Monitor - Usage Guide
 
+> **Note (Dec 2026):** The alert bands changed from Green/Amber/Red (0-39, 40-64, 65-100) to Low/Moderate/Elevated/High (0-25, 26-50, 51-75, 76-100), and CPI is now year-on-year inflation instead of the index level. Worked examples and score statistics below were written for the older scheme; see README.md for the current bands.
+
 This guide provides detailed instructions for setting up and using the Singapore Economic Stress Monitor.
 
 ## Table of Contents

@@ -3,15 +3,13 @@ Visualizer Module
 
 This module creates 4 publication-ready charts for the Singapore Economic Stress Monitor:
 
-1. Stress Timeseries: Line chart with Green/Amber/Red threshold bands
+1. Stress Timeseries: Line chart with Low/Moderate/Elevated/High bands
 2. Component Breakdown: Stacked area showing indicator contributions
 3. Correlation Heatmap: 3×3 matrix showing indicator correlations
 4. Alert Timeline: Horizontal color-coded bars showing stress regimes
 
 All charts use a consistent color scheme:
-- Green: #2ecc71 (low stress)
-- Amber: #f39c12 (elevated stress)
-- Red: #e74c3c (high stress)
+- Low: #2ecc71, Moderate: #f1c40f, Elevated: #f39c12, High: #e74c3c
 
 Charts are saved to output/ directory as PNG files.
 """
@@ -85,10 +83,8 @@ def plot_stress_timeseries(stress_df: pd.DataFrame, output_path: Optional[str] =
 
     The chart shows:
     - Black line: Composite stress score
-    - Green band: 0-39 (low stress zone)
-    - Amber band: 40-64 (elevated stress zone)
-    - Red band: 65-100 (high stress zone)
-    - Horizontal threshold lines at 40 and 65
+    - Bands: Low 0-25, Moderate 26-50, Elevated 51-75, High 76-100
+    - Horizontal lines at 50 (3-year norm) and 75 (High threshold)
 
     Args:
         stress_df: DataFrame with 'composite_score' column and date index
@@ -116,15 +112,16 @@ def plot_stress_timeseries(stress_df: pd.DataFrame, output_path: Optional[str] =
     fig, ax = plt.subplots(figsize=config.CHART_SIZE)
 
     # Draw threshold bands (background)
-    ax.axhspan(0, 40, facecolor=config.THRESHOLD_COLORS['green'], alpha=0.15, zorder=0)
-    ax.axhspan(40, 65, facecolor=config.THRESHOLD_COLORS['amber'], alpha=0.15, zorder=0)
-    ax.axhspan(65, 100, facecolor=config.THRESHOLD_COLORS['red'], alpha=0.15, zorder=0)
+    ax.axhspan(0, 25, facecolor=config.THRESHOLD_COLORS['low'], alpha=0.15, zorder=0)
+    ax.axhspan(25, 50, facecolor=config.THRESHOLD_COLORS['moderate'], alpha=0.15, zorder=0)
+    ax.axhspan(50, 75, facecolor=config.THRESHOLD_COLORS['elevated'], alpha=0.15, zorder=0)
+    ax.axhspan(75, 100, facecolor=config.THRESHOLD_COLORS['high'], alpha=0.15, zorder=0)
 
     # Draw threshold lines
-    ax.axhline(y=40, color=config.THRESHOLD_COLORS['amber'], linestyle='--',
-               linewidth=1.5, alpha=0.6, label='Amber Threshold (40)')
-    ax.axhline(y=65, color=config.THRESHOLD_COLORS['red'], linestyle='--',
-               linewidth=1.5, alpha=0.6, label='Red Threshold (65)')
+    ax.axhline(y=50, color='gray', linestyle='--',
+               linewidth=1.5, alpha=0.6, label='3-year norm (50)')
+    ax.axhline(y=75, color=config.THRESHOLD_COLORS['high'], linestyle='--',
+               linewidth=1.5, alpha=0.6, label='High threshold (75)')
 
     # Plot composite stress score
     ax.plot(valid_df.index, valid_df['composite_score'],
@@ -354,7 +351,7 @@ def plot_correlation_heatmap(normalized_data: Dict[str, pd.DataFrame],
 
 def plot_alert_timeline(stress_df: pd.DataFrame, output_path: Optional[str] = None) -> str:
     """
-    Create horizontal timeline showing Green/Amber/Red alert periods.
+    Create horizontal timeline showing Low/Moderate/Elevated/High alert periods.
 
     The chart shows:
     - Horizontal bars colored by alert level
@@ -390,9 +387,10 @@ def plot_alert_timeline(stress_df: pd.DataFrame, output_path: Optional[str] = No
 
     # Map alert levels to colors
     alert_colors = {
-        'Green': config.THRESHOLD_COLORS['green'],
-        'Amber': config.THRESHOLD_COLORS['amber'],
-        'Red': config.THRESHOLD_COLORS['red'],
+        'Low': config.THRESHOLD_COLORS['low'],
+        'Moderate': config.THRESHOLD_COLORS['moderate'],
+        'Elevated': config.THRESHOLD_COLORS['elevated'],
+        'High': config.THRESHOLD_COLORS['high'],
         'Unknown': '#95a5a6'  # Gray for unknown
     }
 
@@ -417,11 +415,12 @@ def plot_alert_timeline(stress_df: pd.DataFrame, output_path: Optional[str] = No
 
     # Add legend
     legend_patches = [
-        mpatches.Patch(color=config.THRESHOLD_COLORS['green'], label='Green (0-39)'),
-        mpatches.Patch(color=config.THRESHOLD_COLORS['amber'], label='Amber (40-64)'),
-        mpatches.Patch(color=config.THRESHOLD_COLORS['red'], label='Red (65-100)')
+        mpatches.Patch(color=config.THRESHOLD_COLORS['low'], label='Low (0-25)'),
+        mpatches.Patch(color=config.THRESHOLD_COLORS['moderate'], label='Moderate (26-50)'),
+        mpatches.Patch(color=config.THRESHOLD_COLORS['elevated'], label='Elevated (51-75)'),
+        mpatches.Patch(color=config.THRESHOLD_COLORS['high'], label='High (76-100)')
     ]
-    ax1.legend(handles=legend_patches, loc='upper left', framealpha=0.9, ncol=3)
+    ax1.legend(handles=legend_patches, loc='upper left', framealpha=0.9, ncol=4)
 
     # Remove top and right spines
     ax1.spines['top'].set_visible(False)
@@ -438,7 +437,7 @@ def plot_alert_timeline(stress_df: pd.DataFrame, output_path: Optional[str] = No
     total = len(valid_df)
 
     distribution = []
-    for level in ['Green', 'Amber', 'Red']:
+    for level in config.ALERT_LEVELS:
         count = alert_counts.get(level, 0)
         pct = 100 * count / total if total > 0 else 0
         distribution.append({'level': level, 'count': count, 'percent': pct})

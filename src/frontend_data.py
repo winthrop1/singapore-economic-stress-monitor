@@ -129,7 +129,7 @@ def build_frontend_payload(stress_df: pd.DataFrame) -> Dict[str, Dict]:
             "date": _format_month(date_index),
             "score": round(float(row["composite_score"]), 1),
         }
-        if row.get("alert_level") == "Red":
+        if row.get("alert_level") == "High":
             entry["regime"] = "high-volatility"
         history.append(entry)
 

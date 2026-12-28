@@ -79,7 +79,7 @@ def run_dashboard(create_charts: bool = True, verbose: bool = True):
                   f"CPI {config.INDICATOR_WEIGHTS['cpi']:.0%}, "
                   f"Unemployment {config.INDICATOR_WEIGHTS['unemployment']:.0%}")
             print(f"  Rolling Window: {config.ROLLING_WINDOW_MONTHS} months")
-            print(f"  Alert Thresholds: Green <40, Amber 40-64, Red ≥65")
+            print(f"  Alert Bands: Low 0-25, Moderate 26-50, Elevated 51-75, High 76-100")
 
         data, dates = load_all_data()
 
@@ -116,9 +116,10 @@ def run_dashboard(create_charts: bool = True, verbose: bool = True):
             print(f"  Max Score:    {summary['max_score']:.1f}")
 
             print(f"\n  Alert Level Distribution:")
-            print(f"    🟢 Green (0-39):   {summary['green_count']:3d} months ({summary['green_percent']:5.1f}%)")
-            print(f"    🟡 Amber (40-64):  {summary['amber_count']:3d} months ({summary['amber_percent']:5.1f}%)")
-            print(f"    🔴 Red (65-100):   {summary['red_count']:3d} months ({summary['red_percent']:5.1f}%)")
+            print(f"    🟢 Low (0-25):        {summary['low_count']:3d} months ({summary['low_percent']:5.1f}%)")
+            print(f"    🟡 Moderate (26-50):  {summary['moderate_count']:3d} months ({summary['moderate_percent']:5.1f}%)")
+            print(f"    🟠 Elevated (51-75):  {summary['elevated_count']:3d} months ({summary['elevated_percent']:5.1f}%)")
+            print(f"    🔴 High (76-100):     {summary['high_count']:3d} months ({summary['high_percent']:5.1f}%)")
 
             if summary['recent_12m_mean'] is not None:
                 trend_symbol = "↑" if summary['recent_vs_historical'] > 0 else "↓"
@@ -135,7 +136,7 @@ def run_dashboard(create_charts: bool = True, verbose: bool = True):
         # =====================================================================
         # STEP 4: CURRENT STATUS (ALWAYS SHOWN)
         # =====================================================================
-        alert_emoji = {'Green': '🟢', 'Amber': '🟡', 'Red': '🔴'}
+        alert_emoji = {'Low': '🟢', 'Moderate': '🟡', 'Elevated': '🟠', 'High': '🔴'}
         latest_emoji = alert_emoji.get(summary['latest_alert'], '❓')
 
         print_header("CURRENT STATUS")
@@ -152,17 +153,15 @@ def run_dashboard(create_charts: bool = True, verbose: bool = True):
 
         # Alert interpretation
         print(f"\n  Alert Interpretation:")
-        if summary['latest_alert'] == 'Green':
-            print(f"    ✓ Low stress conditions")
-            print(f"    ✓ Routine monitoring recommended")
-        elif summary['latest_alert'] == 'Amber':
-            print(f"    ⚠ Elevated economic stress")
-            print(f"    ⚠ Heightened vigilance recommended")
+        if summary['latest_alert'] == 'Low':
+            print(f"    ✓ Conditions calmer than the last 3 years")
+        elif summary['latest_alert'] == 'Moderate':
+            print(f"    ✓ Around or a little above the 3-year norm (50)")
+        elif summary['latest_alert'] == 'Elevated':
+            print(f"    ⚠ Clearly more stressed than the last 3 years")
             print(f"    ⚠ Monitor for further deterioration")
-        else:  # Red
-            print(f"    ⛔ HIGH STRESS CONDITIONS")
-            print(f"    ⛔ Activate risk response protocols")
-            print(f"    ⛔ Board escalation recommended")
+        else:  # High
+            print(f"    ⛔ Far more stressed than the last 3 years")
 
         # =====================================================================
         # STEP 5: CREATE CHARTS (OPTIONAL)

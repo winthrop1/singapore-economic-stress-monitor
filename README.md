@@ -9,13 +9,13 @@ A Python-based economic stress monitoring system that transforms Singapore's mac
 
 ## Overview
 
-This dashboard combines **3 economic indicators** (GDP, CPI, Unemployment) into a single **0-100 stress score** with Green/Amber/Red alert classification. It provides:
+This dashboard combines **3 economic indicators** (GDP, CPI, Unemployment) into a single **0-100 stress score** with a Low/Moderate/Elevated/High band. It provides:
 
 - ✅ **Automated data processing** from SingStat API
 - ✅ **Statistical normalization** (36-month rolling z-scores)
 - ✅ **Weighted composite scoring** (GDP 35%, CPI 35%, Unemployment 30%)
 - ✅ **4 visualization charts** (timeseries, components, correlations, alerts)
-- ✅ **Alert classification** (Green: 0-39, Amber: 40-64, Red: 65-100)
+- ✅ **Alert classification** (Low: 0-25, Moderate: 26-50, Elevated: 51-75, High: 76-100)
 
 ## Use Cases
 
@@ -77,7 +77,7 @@ Charts:
 - `stress_timeseries.png` - Historical stress score with threshold bands
 - `component_breakdown.png` - Weighted contributions by indicator
 - `correlation_heatmap.png` - Indicator correlation matrix
-- `alert_timeline.png` - Green/Amber/Red periods over time
+- `alert_timeline.png` - Low/Moderate/Elevated/High periods over time
 
 ## Sample Visualizations
 
@@ -160,11 +160,14 @@ Composite Score = (0.35 × GDP_score) + (0.35 × CPI_score) + (0.30 × Unemploym
 
 ### 4. Alert Classification
 
-| Alert Level | Score Range | Interpretation | Action |
-|-------------|-------------|----------------|--------|
-| 🟢 Green | 0 – 39 | Low stress | Routine monitoring |
-| 🟡 Amber | 40 – 64 | Elevated stress | Heightened vigilance |
-| 🔴 Red | 65 – 100 | High stress | Activate risk response |
+Each indicator is scored against its own 36-month average, so **50 is normal for the last 3 years**. The score shows how unusual conditions are, not whether a crisis is coming.
+
+| Band | Score Range | Meaning |
+|------|-------------|---------|
+| 🟢 Low | 0 – 25 | Calmer than the last 3 years |
+| 🟡 Moderate | 26 – 50 | Around or a little above the 3-year norm |
+| 🟠 Elevated | 51 – 75 | Clearly more stressed than the last 3 years |
+| 🔴 High | 76 – 100 | Far more stressed than the last 3 years |
 
 ## Key Features
 
@@ -214,12 +217,7 @@ Security controls included:
 
 Example results from the included sample dataset:
 
-- **Composite Score**: 64.2 🟡 AMBER (close to Red threshold)
-- **Main Driver**: CPI at 71.9 (inflation stress)
-- **Recent Trend**: -2.3 points below historical average (improving)
-- **Historical Distribution**: 3.2% Green, 67.6% Amber, 29.2% Red
-
-*Note: Run the dashboard with latest data for current economic conditions.*
+Run the dashboard to see current values; the figures change with every data refresh.
 
 ## Configuration
 
