@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { ChangeBar } from "@/components/industry-health/ChangeBar";
 import { TrendChart } from "@/components/industry-health/TrendChart";
 import { INDUSTRY_DATA_PATH, useIndustryData } from "@/hooks/useIndustryData";
@@ -361,7 +361,6 @@ const IndustryHealth = () => {
             conditions only.
           </p>
           <nav className="mt-4 flex flex-wrap gap-x-6" aria-label="More">
-            <Link className={`inline-flex min-h-11 items-center ${link}`} to="/stress-score">Economic stress score</Link>
             <a className={`inline-flex min-h-11 items-center ${link}`} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
               See the code
             </a>

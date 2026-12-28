@@ -17,7 +17,7 @@ How the data gets there, once a month:
 2. `src/industry_data.py` picks the rows it needs and checks them. If a row or number is missing, the run stops and the last good file stays in place.
 3. The result is saved as `frontend/public/data/industries.json`. The page reads this file, and other tools can too, at `/data/industries.json`.
 
-The stress score described below is at `/stress-score`.
+The stress score described below is at `/stress-score`. The home page does not link to it, because it reacts too strongly to small changes in unemployment.
 
 ## Overview
 
