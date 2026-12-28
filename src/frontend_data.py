@@ -25,17 +25,20 @@ INDICATOR_LABELS = {
 
 METHODOLOGY_SUMMARY = (
     "The Singapore Economic Stress Monitor combines normalized GDP, CPI, and unemployment indicators into "
-    "a composite 0-100 stress score. Higher values indicate higher macroeconomic stress."
+    "a composite 0-100 stress score. Each indicator is scored against its own average over the last 3 years, "
+    "so 50 is normal for that period and higher values mean conditions are more stressed than usual."
 )
 
 METHODOLOGY_DETAILS = (
     "1) Load indicator data and align to monthly frequency.\n"
-    "2) Normalize each indicator to a 0-100 stress scale with rolling z-scores and sigmoid mapping.\n"
+    "2) Compare each indicator with its own 36-month average (rolling z-score) and map it to a 0-100 stress "
+    "scale with a sigmoid, so 50 is normal for the last 3 years. GDP growth is flipped, because growth is good, "
+    "and CPI is year-on-year inflation.\n"
     "3) Combine normalized indicators using configured weights:\n"
     f"   - GDP: {config.INDICATOR_WEIGHTS['gdp']:.0%}\n"
     f"   - CPI: {config.INDICATOR_WEIGHTS['cpi']:.0%}\n"
     f"   - Unemployment: {config.INDICATOR_WEIGHTS['unemployment']:.0%}\n"
-    "4) Classify stress bands from composite score:\n"
+    "4) Classify stress bands from the composite score (50 is normal for the last 3 years):\n"
     "   - Low: 0-25\n"
     "   - Moderate: 26-50\n"
     "   - Elevated: 51-75\n"
