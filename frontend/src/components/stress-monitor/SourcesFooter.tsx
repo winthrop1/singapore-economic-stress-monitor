@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink, ArrowLeft } from "lucide-react";
 
 const DEFAULT_GITHUB_URL = import.meta.env.VITE_PROJECT_GITHUB_URL || "";
-const PORTFOLIO_URL = import.meta.env.VITE_PORTFOLIO_URL || "https://winthrop-portfolio.vercel.app/";
+const PORTFOLIO_URL = import.meta.env.VITE_PORTFOLIO_URL || "https://winthrop.here/";
 
 interface Source {
   name: string;
