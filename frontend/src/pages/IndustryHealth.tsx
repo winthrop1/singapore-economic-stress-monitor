@@ -87,6 +87,10 @@ function Dashboard({ data }: { data: IndustryData }) {
             />
           </div>
           <p className="mt-6 text-lg font-semibold">{summariseEconomy(data)}</p>
+          <p className="mt-1.5 max-w-[760px] text-health-soft">
+            Growth means how much more value an industry added than a year ago, with price changes removed. Value added is what
+            it produces minus what it buys from others.
+          </p>
         </div>
       </section>
 
@@ -265,7 +269,7 @@ const IndustryHealth = () => {
           <p className="mt-2.5 max-w-[900px] text-health-soft">
             {data &&
               `Growth is for ${data.headline.growth.period.label}, unemployment for ${data.headline.unemployment.period.label} and prices for ${data.headline.inflation.period.label}. `}
-            Growth has price changes removed. New figures are checked every month.
+            New figures are checked every month.
           </p>
           <p className="mt-2.5 text-health-soft">
             Data from data.gov.sg:{" "}
