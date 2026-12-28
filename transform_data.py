@@ -168,7 +168,13 @@ def transform_cpi(filepath: str = "data/cpi.csv") -> pd.DataFrame:
     result = pd.DataFrame(records)
     result = result.sort_values('date').reset_index(drop=True)
 
-    print(f"Transformed: {len(result)} records")
+    # The source gives the price index level, which almost always rises.
+    # Convert to year-on-year inflation (%) so the stress score reflects
+    # how unusual current inflation is, not that prices are above last year's.
+    result['value'] = (result['value'].pct_change(periods=12) * 100).round(4)
+    result = result.dropna(subset=['value']).reset_index(drop=True)
+
+    print(f"Transformed: {len(result)} records (year-on-year inflation, %)")
     print(f"Date range: {result['date'].min()} to {result['date'].max()}")
 
     return result
