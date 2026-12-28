@@ -8,7 +8,7 @@ Process:
 1. Take normalized indicators (0-100 scale from normalizer.py)
 2. Apply weights (GDP: 35%, CPI: 35%, Unemployment: 30%)
 3. Calculate weighted composite score
-4. Classify into alert levels (Green/Amber/Red)
+4. Classify into alert levels (Low/Moderate/Elevated/High)
 5. Detect transitions between alert levels
 
 Why weighted scoring?
@@ -25,10 +25,11 @@ Mathematical Details:
     - weight_cpi = 0.35
     - weight_unemployment = 0.30
 
-    Alert Classification:
-    - Green (0-39): Low stress, routine monitoring
-    - Amber (40-64): Elevated stress, heightened vigilance
-    - Red (65-100): High stress, activate risk response
+    Alert Classification (50 is normal for the last 3 years):
+    - Low (0-25)
+    - Moderate (26-50)
+    - Elevated (51-75)
+    - High (76-100)
 """
 
 import pandas as pd
@@ -56,7 +57,7 @@ def calculate_composite_score(normalized_data: Dict[str, pd.DataFrame]) -> pd.Da
         - 'cpi_score': CPI component (0-100)
         - 'unemployment_score': Unemployment component (0-100)
         - 'composite_score': Weighted average (0-100)
-        - 'alert_level': Green/Amber/Red classification
+        - 'alert_level': Low/Moderate/Elevated/High classification
 
     Example:
         >>> normalized = normalize_all_indicators(data)
@@ -108,47 +109,42 @@ def calculate_composite_score(normalized_data: Dict[str, pd.DataFrame]) -> pd.Da
 
 def classify_alert_level(score: float) -> str:
     """
-    Classify a stress score into Green/Amber/Red alert level.
+    Classify a stress score into Low/Moderate/Elevated/High.
 
-    Thresholds (from config):
-    - Green (0-39): Low stress, routine monitoring
-    - Amber (40-64): Elevated stress, heightened vigilance
-    - Red (65-100): High stress, activate risk response protocols
+    Bands (same as the dashboard):
+    - Low (0-25)
+    - Moderate (26-50)
+    - Elevated (51-75)
+    - High (76-100)
 
-    Note: Boundaries are inclusive on both ends.
-    Scores like 64.5 are rounded down to Amber (not Red).
+    Upper bounds are inclusive, so 50.0 is Moderate and 50.1 is Elevated.
 
     Args:
         score: Composite stress score (0-100)
 
     Returns:
-        Alert level string: 'Green', 'Amber', or 'Red'
+        Alert level string: 'Low', 'Moderate', 'Elevated', or 'High'
 
     Examples:
         >>> classify_alert_level(25.0)
-        'Green'
+        'Low'
+        >>> classify_alert_level(43.0)
+        'Moderate'
         >>> classify_alert_level(52.3)
-        'Amber'
-        >>> classify_alert_level(64.9)
-        'Amber'
-        >>> classify_alert_level(65.0)
-        'Red'
+        'Elevated'
         >>> classify_alert_level(78.1)
-        'Red'
+        'High'
     """
     if pd.isna(score):
         return 'Unknown'
 
-    # Use < instead of <= for upper bounds to handle decimals correctly
-    # Green: 0 to < 40
-    # Amber: 40 to < 65
-    # Red: 65 to 100
-    if score < 40:
-        return 'Green'
-    elif score < 65:
-        return 'Amber'
-    else:
-        return 'Red'
+    if score <= 25:
+        return 'Low'
+    if score <= 50:
+        return 'Moderate'
+    if score <= 75:
+        return 'Elevated'
+    return 'High'
 
 
 def detect_alert_transitions(stress_df: pd.DataFrame) -> pd.DataFrame:
@@ -156,10 +152,8 @@ def detect_alert_transitions(stress_df: pd.DataFrame) -> pd.DataFrame:
     Detect transitions between alert levels (regime changes).
 
     A transition occurs when alert level changes from one month to the next:
-    - Green → Amber (stress rising)
-    - Amber → Red (crisis developing)
-    - Red → Amber (stress easing)
-    - Amber → Green (returning to normal)
+    - Low → Moderate, Moderate → Elevated, Elevated → High (stress rising)
+    - Any step back down (stress easing)
 
     Args:
         stress_df: DataFrame with 'alert_level' column
@@ -188,7 +182,7 @@ def detect_alert_transitions(stress_df: pd.DataFrame) -> pd.DataFrame:
 
         if prev_level != curr_level and prev_level != 'Unknown' and curr_level != 'Unknown':
             # Determine direction
-            level_order = {'Green': 0, 'Amber': 1, 'Red': 2}
+            level_order = {level: i for i, level in enumerate(config.ALERT_LEVELS)}
             direction = 'escalating' if level_order[curr_level] > level_order[prev_level] else 'de-escalating'
 
             transitions.append({
@@ -247,7 +241,7 @@ def get_stress_summary(stress_df: pd.DataFrame) -> Dict:
     alert_counts = valid_df['alert_level'].value_counts()
     total = len(valid_df)
 
-    for level in ['Green', 'Amber', 'Red']:
+    for level in config.ALERT_LEVELS:
         count = alert_counts.get(level, 0)
         summary[f'{level.lower()}_count'] = count
         summary[f'{level.lower()}_percent'] = 100 * count / total if total > 0 else 0
@@ -354,9 +348,10 @@ if __name__ == "__main__":
     print(f"  Max Score:    {summary['max_score']:.1f}")
 
     print(f"\nAlert Level Distribution:")
-    print(f"  🟢 Green (0-39):   {summary['green_count']:3d} months ({summary['green_percent']:5.1f}%)")
-    print(f"  🟡 Amber (40-64):  {summary['amber_count']:3d} months ({summary['amber_percent']:5.1f}%)")
-    print(f"  🔴 Red (65-100):   {summary['red_count']:3d} months ({summary['red_percent']:5.1f}%)")
+    print(f"  🟢 Low (0-25):        {summary['low_count']:3d} months ({summary['low_percent']:5.1f}%)")
+    print(f"  🟡 Moderate (26-50):  {summary['moderate_count']:3d} months ({summary['moderate_percent']:5.1f}%)")
+    print(f"  🟠 Elevated (51-75):  {summary['elevated_count']:3d} months ({summary['elevated_percent']:5.1f}%)")
+    print(f"  🔴 High (76-100):     {summary['high_count']:3d} months ({summary['high_percent']:5.1f}%)")
 
     if summary['recent_12m_mean'] is not None:
         trend_symbol = "↑" if summary['recent_vs_historical'] > 0 else "↓"
@@ -367,7 +362,7 @@ if __name__ == "__main__":
     print(f"\nLatest Status ({summary['latest_date']}):")
 
     # Determine emoji for latest alert
-    alert_emoji = {'Green': '🟢', 'Amber': '🟡', 'Red': '🔴'}
+    alert_emoji = {'Low': '🟢', 'Moderate': '🟡', 'Elevated': '🟠', 'High': '🔴'}
     latest_emoji = alert_emoji.get(summary['latest_alert'], '❓')
 
     print(f"  Composite Score: {summary['latest_score']:.1f}")

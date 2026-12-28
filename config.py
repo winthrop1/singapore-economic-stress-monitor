@@ -123,21 +123,27 @@ SIGMOID_STEEPNESS = 1.0
 # ALERT THRESHOLDS
 # =============================================================================
 
-# Stress score ranges for Green/Amber/Red classification
-# Scores range from 0 (no stress) to 100 (maximum stress)
+# Stress score bands: Low / Moderate / Elevated / High.
+# Scores range from 0 (no stress) to 100 (maximum stress). 50 is normal for the
+# last 3 years, because each indicator is scored against its own 36-month average.
+# Upper bounds are inclusive; the dashboard (src/frontend_data.py) uses the same bands.
 
 THRESHOLDS = {
-    'green': (0, 39),      # Normal conditions - routine monitoring
-    'amber': (40, 64),     # Elevated stress - heightened vigilance
-    'red': (65, 100)       # High stress - activate risk response protocols
+    'low': (0, 25),
+    'moderate': (26, 50),
+    'elevated': (51, 75),
+    'high': (76, 100),
 }
 
 # Color codes for visualization
 THRESHOLD_COLORS = {
-    'green': '#2ecc71',    # Green
-    'amber': '#f39c12',    # Orange/Amber
-    'red': '#e74c3c'       # Red
+    'low': '#2ecc71',       # Green
+    'moderate': '#f1c40f',  # Yellow
+    'elevated': '#f39c12',  # Orange
+    'high': '#e74c3c',      # Red
 }
+
+ALERT_LEVELS = ['Low', 'Moderate', 'Elevated', 'High']
 
 # =============================================================================
 # DATA PROCESSING PARAMETERS

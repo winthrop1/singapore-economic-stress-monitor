@@ -311,14 +311,16 @@ if __name__ == "__main__":
     for name, df in normalized.items():
         valid_scores = df['normalized'].dropna()
         if len(valid_scores) > 0:
-            green = (valid_scores < 40).sum()
-            amber = ((valid_scores >= 40) & (valid_scores < 65)).sum()
-            red = (valid_scores >= 65).sum()
+            low = (valid_scores <= 25).sum()
+            moderate = ((valid_scores > 25) & (valid_scores <= 50)).sum()
+            elevated = ((valid_scores > 50) & (valid_scores <= 75)).sum()
+            high = (valid_scores > 75).sum()
             total = len(valid_scores)
 
             print(f"\n{name.upper()}:")
-            print(f"  🟢 Green (0-39):   {green:3d} months ({100*green/total:5.1f}%)")
-            print(f"  🟡 Amber (40-64):  {amber:3d} months ({100*amber/total:5.1f}%)")
-            print(f"  🔴 Red (65-100):   {red:3d} months ({100*red/total:5.1f}%)")
+            print(f"  🟢 Low (0-25):        {low:3d} months ({100*low/total:5.1f}%)")
+            print(f"  🟡 Moderate (26-50):  {moderate:3d} months ({100*moderate/total:5.1f}%)")
+            print(f"  🟠 Elevated (51-75):  {elevated:3d} months ({100*elevated/total:5.1f}%)")
+            print(f"  🔴 High (76-100):     {high:3d} months ({100*high/total:5.1f}%)")
 
     print("\n✓ Normalizer test complete!")
