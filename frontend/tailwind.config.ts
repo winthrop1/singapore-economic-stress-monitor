@@ -13,7 +13,21 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        figtree: ['"Figtree Variable"', "system-ui", "sans-serif"],
+      },
       colors: {
+        health: {
+          ink: "#10243a",
+          soft: "#3b5068",
+          axis: "#6b7f94",
+          line: "#d5dde6",
+          mist: "#eef4fb",
+          sky: "#d6e7f9",
+          link: "#17589f",
+          up: "#1f6fc4",
+          down: "#d9622b",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

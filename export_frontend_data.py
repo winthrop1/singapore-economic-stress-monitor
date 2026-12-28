@@ -5,6 +5,7 @@ Generate frontend JSON payloads from backend pipeline outputs.
 Default targets:
 - frontend/public/projects/singapore-economic-stress-monitor/data
 - output/dashboard_data
+Also writes frontend/public/data/industries.json for the industry page.
 """
 
 import argparse
@@ -14,6 +15,7 @@ from typing import List
 import config
 from main import run_dashboard
 from src.frontend_data import build_frontend_payload, write_frontend_payload
+from src.industry_data import write_industry_payload
 
 
 def _default_targets() -> List[str]:
@@ -56,6 +58,13 @@ def main() -> int:
         print(f"  ✓ {latest_path}")
         print(f"  ✓ {history_path}")
         print(f"  ✓ {indicators_path}")
+
+    if not args.targets:
+        industry_path = write_industry_payload(
+            os.path.join(config.BASE_DIR, "data"),
+            os.path.join(config.BASE_DIR, "frontend", "public", "data"),
+        )
+        print(f"  ✓ {industry_path}")
 
     return 0
 
