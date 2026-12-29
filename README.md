@@ -1,11 +1,15 @@
 # Singapore Economic Stress Monitor
 
+Shows how each Singapore industry is growing compared with the whole economy, with price changes and unemployment alongside. The data comes from public government datasets and refreshes monthly. It also has a 0 to 100 economic stress score at `/stress-score`.
+
+**[Try the live demo](https://economicindicator.winthrop.here)** · the same figures as JSON at `/data/industries.json`
+
+Built with Python (pandas, FastAPI) and a React front end. Run it: `pip install -r requirements.txt`, then `python fetch_singstat_api.py`, `python transform_data.py` and `python main.py`.
+
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Status](https://img.shields.io/badge/status-active-success.svg)
 ![Data Source](https://img.shields.io/badge/data-SingStat-orange.svg)
-
-A Python-based economic stress monitoring system that transforms Singapore's macroeconomic indicators into actionable early-warning signals for risk management and economic analysis.
 
 ## Industry health check (home page)
 
@@ -307,10 +311,6 @@ For questions or issues:
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Author
-
-Developed as part of a portfolio project demonstrating data engineering, statistical analysis, and risk management capabilities.
 
 ---
 
